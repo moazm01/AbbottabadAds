@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Swiss Cartographic Atelier Palette (Abbottabad Vellum + Deep Pine + Vermilion) */
+    --bg-canvas: #F3EFE6;
+    --bg-surface: rgba(252, 250, 245, 0.92);
+    --bg-card: #FFFFFF;
+    --bg-subtle: #EAE4D7;
+    --text-primary: #141816;
+    --text-secondary: #48504B;
+    --text-muted: #707873;
+    --border-hairline: rgba(20, 24, 22, 0.1);
+
+    /* Semantic Ink & Stamp Tokens */
+    --pine-solid: #0D5C4D;
+    --pine-hover: #094439;
+    --pine-soft: #E5F2EE;
+    --vermilion-solid: #D93814;
+    --vermilion-soft: #FDECE8;
+    --ochre-solid: #B26B00;
+    --ochre-soft: #FEF4E2;
+    --cobalt-solid: #1849D6;
+    --cobalt-soft: #EAF0FE;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--pine-solid);
+    outline-offset: 2px;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Beautiful Shadows Skill: Neutral multi-layered elevation */
+.shadow-beautiful-sm {
+  box-shadow:
+    0px 2px 3px -1px rgba(20, 24, 22, 0.08),
+    0px 1px 0px 0px rgba(20, 24, 22, 0.02),
+    0px 0px 0px 1px rgba(20, 24, 22, 0.07);
+}
+
+.shadow-beautiful-md {
+  box-shadow:
+    0px 0px 0px 1px rgba(20, 24, 22, 0.06),
+    0px 1px 1px -0.5px rgba(20, 24, 22, 0.05),
+    0px 3px 3px -1.5px rgba(20, 24, 22, 0.05),
+    0px 6px 6px -3px rgba(20, 24, 22, 0.05),
+    0px 14px 16px -6px rgba(20, 24, 22, 0.06),
+    0px 26px 28px -12px rgba(20, 24, 22, 0.07);
+}
+
+.shadow-beautiful-lg {
+  box-shadow:
+    0 2.8px 2.2px rgba(20, 24, 22, 0.034),
+    0 6.7px 5.3px rgba(20, 24, 22, 0.048),
+    0 12.5px 10px rgba(20, 24, 22, 0.06),
+    0 22.3px 17.9px rgba(20, 24, 22, 0.072),
+    0 41.8px 33.4px rgba(20, 24, 22, 0.086),
+    0 100px 80px rgba(20, 24, 22, 0.14);
+}
+
+/* Warm Vellum Paper Glass + Subtle Cotton-Rag Grain Texture */
+.atelier-glass {
+  background: var(--bg-surface);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  background-image: radial-gradient(rgba(20, 24, 22, 0.03) 0.65px, transparent 0.65px);
+  background-size: 10px 10px;
+}
+
+/* Tactile Press Physics (better-ui: scale 0.96, interruptible transition) */
+.tactile-press {
+  transition-property: transform, background-color, box-shadow, color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tactile-press:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* Custom slim scrollbar */
+.swiss-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.swiss-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.swiss-scroll::-webkit-scrollbar-thumb {
+  background: rgba(20, 24, 22, 0.16);
+  border-radius: 999px;
+}
+.swiss-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 24, 22, 0.34);
+}
+
+/* Swiss Cartographic Map Paper Treatment */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  background: #EFECE3;
+}
+.leaflet-tile-pane {
+  filter: grayscale(0.86) sepia(0.24) contrast(0.94) brightness(1.06);
+}
+.leaflet-top.leaflet-right {
+  top: 78px !important;
+  right: 10px !important;
+}
+.leaflet-control-zoom {
+  border: none !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow:
+    0px 2px 3px -1px rgba(20, 24, 22, 0.1),
+    0px 0px 0px 1px rgba(20, 24, 22, 0.08) !important;
+}
+.leaflet-control-zoom a {
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  color: #141816 !important;
+  background: rgba(252, 250, 245, 0.94) !important;
+  border-bottom: 1px solid rgba(20, 24, 22, 0.08) !important;
+}
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(252, 250, 245, 0.85) !important;
+  backdrop-filter: blur(8px);
+  border-top-left-radius: 8px;
+}
+
+/* Custom Range Slider (Braun / Swiss Hardware Feel) */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #E2DDD0;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #0D5C4D;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(20, 24, 22, 0.3);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Pulsing radar beacon & flowing road dashes */
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.75;
+  }
+  75% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+.issue-pulse-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-press,
+  .issue-pulse-ring {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
